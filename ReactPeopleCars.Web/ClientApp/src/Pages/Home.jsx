@@ -82,7 +82,6 @@ class Home extends React.Component {
                                     p.lastName.toLowerCase().includes(searchText.toLowerCase())).map(p => <PersonRow
                                         key={p.id}
                                         person={p}
-                                        cars={p.Cars}
                                     />)}
                     </tbody>
                 </table>

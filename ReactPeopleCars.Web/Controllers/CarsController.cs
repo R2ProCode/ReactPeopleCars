@@ -1,6 +1,7 @@
 ﻿using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ReactPeopleCars.Data;
+using ReactPeopleCars.Web.Models;
 
 namespace ReactPeopleCars.Web.Controllers
 {
@@ -33,10 +34,10 @@ namespace ReactPeopleCars.Web.Controllers
 
         [Route("deletecars")]
         [HttpPost]
-        public void DeleteCars(int id)
+        public void DeleteCars(DeleteCarsViewModel vm)
         {
             var repo = new CarRepository(_connectionString);
-            repo.DeleteCarsForPerson(id);
+            repo.DeleteCarsForPerson(vm.Id);
         }
     }
 }

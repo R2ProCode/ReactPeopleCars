@@ -5,6 +5,7 @@ import CarRow from '../components/CarRow';
 import Spinner from '../components/Spinner';
 import axios from 'axios';
 import withRouter from '../components/withRouter';
+import { Link } from "react-router-dom";
 
 class DeleteCars extends React.Component {
 
@@ -37,7 +38,7 @@ class DeleteCars extends React.Component {
     }
 
     onDeleteClick = async () => {
-        await axios.post(`/api/cars/deletecars?id=${this.props.params.id}`)
+        await axios.post(`/api/cars/deletecars`, { id: this.props.params.id });
         this.props.navigate('/');
     }
 
@@ -94,9 +95,9 @@ class DeleteCars extends React.Component {
                         <h3>Are you sure you want to delete all of these cars?</h3>
                     </div>
                     <div className="col-md-6" style={{ marginTop: 20 }}>
-                        <a href="/" style={{ textDecoration: 'none' }}>
+                        <Link to="/" style={{ textDecoration: 'none' }}>
                             <button className="btn btn-primary btn-lg w-100">No</button>
-                        </a>
+                        </Link>
                     </div>
                     <div className="col-md-6" style={{ marginTop: 20 }}>
                         <button
